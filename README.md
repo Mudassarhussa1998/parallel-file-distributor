@@ -28,33 +28,40 @@ Receivers are found **automatically** (UDP broadcast discovery), with a
 
 ```
 src/com/pdc/filedist/
-  common/      Protocol, PeerInfo, Util          (shared constants & helpers)
+  app/         MainUI                              (the single combined window)
+  common/      Protocol, PeerInfo, Util            (shared constants & helpers)
   discovery/   DiscoveryResponder, DiscoveryClient (UDP auto-discovery)
-  receiver/    ReceiverServer, Session, ReceiverUI (gets & rebuilds files)
-  sender/      SenderCore, SenderUI               (splits & sends in parallel)
+  receiver/    ReceiverServer, Session             (gets & rebuilds files)
+  sender/      SenderCore                          (splits & sends in parallel)
 ```
 
 ---
 
-## How to build and run (Windows)
+## How to build and run
 
-1. Double-click **`build.bat`** (or run it in a terminal). Needs a JDK on PATH.
+The app is **one window** with a **Receive** tab and a **Send** tab. Run the same
+app on every PC; each one can both receive and send at once.
 
-**Option A — one combined app (recommended):** run **`run_app.bat`** on every PC.
-It opens a single window with a **Receive** tab and a **Send** tab, so each PC
-can both receive and send. On the Receive tab click **Start Listening**; on the
-Send tab click **Refresh (Auto-Discover)**, tick a receiver, **Choose File**,
+**Windows**
+1. Double-click **`build.bat`** (needs a JDK on PATH).
+2. Double-click **`run_app.bat`**.
+
+**macOS (one click)**
+1. Double-click **`run_app.command`** — it compiles on first run, then starts.
+   (First time only: if macOS blocks it, right-click the file → **Open** → **Open**.
+   Needs Java — install with `brew install openjdk` if `java -version` fails.)
+
+**Linux / terminal**
+```bash
+./build.sh && ./run_app.sh
+```
+
+**Then in the app:** on the **Receive** tab click **Start Listening**; on the
+**Send** tab click **Refresh (Auto-Discover)**, tick a receiver, **Choose File**,
 then **Send to Selected**.
 
-**Option B — two separate apps:**
-2. On the PC that will **receive**: run **`run_receiver.bat`**, type a name,
-   click **Start Listening**.
-3. On the PC that will **send**: run **`run_sender.bat`**, click
-   **Refresh (Auto-Discover)**, tick the receiver(s), **Choose File**, then
-   **Send to Selected**.
-
-> Testing on a single PC? Start one Receiver and one Sender window on the same
-> machine — discovery still finds it via `127.0.0.1` / your own IP.
+> Testing on a single PC? Open the app twice — discovery still finds the other
+> instance. (The Send tab hides your own PC from the receiver list.)
 
 ---
 
