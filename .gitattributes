@@ -1,0 +1,7 @@
+# Keep Unix line endings on shell scripts so they run on macOS/Linux
+# even though the project is edited on Windows.
+*.sh      text eol=lf
+*.command text eol=lf
+
+# Windows batch files keep CRLF
+*.bat      text eol=crlf
