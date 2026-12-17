@@ -39,6 +39,14 @@ src/com/pdc/filedist/
 ## How to build and run (Windows)
 
 1. Double-click **`build.bat`** (or run it in a terminal). Needs a JDK on PATH.
+
+**Option A — one combined app (recommended):** run **`run_app.bat`** on every PC.
+It opens a single window with a **Receive** tab and a **Send** tab, so each PC
+can both receive and send. On the Receive tab click **Start Listening**; on the
+Send tab click **Refresh (Auto-Discover)**, tick a receiver, **Choose File**,
+then **Send to Selected**.
+
+**Option B — two separate apps:**
 2. On the PC that will **receive**: run **`run_receiver.bat`**, type a name,
    click **Start Listening**.
 3. On the PC that will **send**: run **`run_sender.bat`**, click
