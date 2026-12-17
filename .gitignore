@@ -1,0 +1,10 @@
+# Compiled output
+out/
+*.class
+sources.txt
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
