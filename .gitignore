@@ -1,10 +1,14 @@
 # Compiled output
-out/
+/out/
 *.class
-sources.txt
+/sources.txt
+bin/
+*.log
 
 # OS / editor junk
 .DS_Store
 Thumbs.db
 .idea/
+.vscode/
 *.iml
+*.tmp

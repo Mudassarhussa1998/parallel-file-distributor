@@ -8,7 +8,10 @@ if ! command -v javac >/dev/null 2>&1; then
 fi
 
 mkdir -p out
-find src -name "*.java" > sources.txt
+rm -f sources.txt
+while IFS= read -r file; do
+  printf '"%s"\n' "$(cd "$(dirname "$file")" && pwd)/$(basename "$file")" >> sources.txt
+done < <(find src -name "*.java")
 javac -d out @sources.txt
 status=$?
 rm -f sources.txt
